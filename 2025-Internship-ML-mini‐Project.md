@@ -36,4 +36,16 @@ t-distributed Stochastic Neighbor Embedding (t-SNE):
 - uses iterative optimization like gradient descent to adjust data points with each pass
 - can be used for clustering, but distances in low-dimensional space are not always directly comparable to the distances in high-dimensional space
 
+## Models
+
+- Decision trees
+- Random Forests
+- KNN
+- Clustering
+
+- NN
+- PCA
+- Boosting Algorithms
+- SVM
+
 
