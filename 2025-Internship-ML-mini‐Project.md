@@ -178,17 +178,16 @@ Some benefits are:
 * No training phase, making it suitable for datasets that change frequently
 
 ### Principal Component Analysis 2d Projection (PCA)
-- identifies uncorrelated vars called principal components
-- PC1 has the most variance followed by PC2
-- Projects data onto 2D plane defined by PC1 and PC2
-- reveals trends, clusters, or outliers that are obscured by higher dimensions
+
+This algorithm transforms a large dataset into a set of uncorrelated variables called principal components. The goal is to maintain most of the information while creating an effective visualization tool for high-dimensional data. The algorithm computes these principal components by calculating the eigenvalues and eigenvectors of the covariance matrix.
+
+The first principal component PC1 has the most variance, followed by PC2. With these two variables, the algorithm can then project the data onto 2D plane. This methodology reveals trends, clusters, or outliers that are obscured by higher dimensions.
 
 ### t-distributed Stochastic Neighbor Embedding (t-SNE)
-- first measures similarity between data points in the high-dimensional space
-- often uses Gaussian kernel to define a probability distribution, meaning similar points have higher probability of being neighbors
-- attempts to match similar probability distribution in lower-dimensional space as close as possible
-- uses iterative optimization like gradient descent to adjust data points with each pass
-- can be used for clustering, but distances in low-dimensional space are not always directly comparable to the distances in high-dimensional space
+
+Another dimensionality reduction technique, this algorithm first measures similarity between data points in the high-dimensional space. These similarities are then converted into probability distributions using methods like Gaussian kernel, resulting in similar points having a higher probability of being neighbors. It then attempts to match similar probability distributions in lower-dimensional space as closely as possible. The algorithm uses iterative optimization like gradient descent to adjust data points with each pass.
+
+This algorithm can be used for clustering, but distances in low-dimensional space are not always directly comparable to the distances in high-dimensional space. It happens to be more computationally expensive compared to PCA and can be sensitive to the choice of parameters like perplexity. I chose to map the data onto a 2D plane with a perplexity value of 30.
 
 ### Neural Network (NN)
 
@@ -220,6 +219,21 @@ The accuracy and AUC of these models are compiled into a single dataframe that i
 
 # Problems/Debugging
 
-### Decision trees
-- very low data volume causing 100% accuracy
+Throughout this project, I encountered issues and roadblocks across all sections of the pipeline.
+
+## Data Pipeline Bugs
+
+By far the most time-consuming bug occurred before I made the decision to separate the target column from the rest of the dataset prior to cleaning. This didn't have an effect on certain datasets, but for the other cases my preprocessing functions unintentionally dropped the target column from the table for a various reason. This led to quite a complicated refactoring session, which resulted in a process of saving the target column, dropping it from the DataFrame, and appending it back before performing the train-test-split.
+
+## Analysis Pipeline Bugs
+
+This section gave me the least problems; however, I had some dilemmas over whether or not PCA and t-SNE should be included in this particular pipeline. This pipeline differs from the machine learning pipeline in that it is not as flexible with choosing which graphical representations get saved to the plots folder. The variation in the parameters of the functions imported from Plotly made it difficult to iterate through a list of visualizations. Given that PCA and t-SNE are not great at generalizing all datasets, I decided to implement it in the machine learning pipeline instead. This allows the user to decide whether or not they want to load the PCA and t-SNE algorithms to the model list, avoiding the expensive computation time if it's not relevant to the dataset.
+
+## Machine Learning Pipeline Bugs
+
+By far the most challenging hurdle was creating the edge cases of handling PCA and t-SNE if the pipeline encounters these two instances in the model list. There was an issue after finding that PCA/t-SNE was present in the model list, I forgot to remove these instances from the list even after handling them separately. 
+
+The lack of parameters required for the two dimensionality reduction algorithms also gave me some trouble, as the model list happens to be a list of pairs. It was quite challenging to debug and pinpoint exactly where the error was being thrown, however this was easily fixed by passing a null value as the second number in the pair.
+
+There was also much time spent researching the various benefits and trade-offs of the parameters for each of the model training methods. The iris dataset only has 150 rows, which often lead to several instances of overfilling. It took lots of research to find the parameters that work best for such a low-volume dataset.
 
