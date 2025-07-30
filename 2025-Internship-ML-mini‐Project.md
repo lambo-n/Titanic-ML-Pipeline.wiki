@@ -53,7 +53,7 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 - displays relationships between multiple variables
 - used for finding patterns, correlations, and potential outliers across all combinations
 
-<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/7cd98bf0-0404-4442-94a0-77e6cd1f2478" />
+<img width="841" height="807" alt="image" src="https://github.com/user-attachments/assets/d298fa85-b8df-4723-83f3-c3f82e2e3080" />
 
 ### Correlation Heatmap
 - displays strength and direction of relationships between variables
