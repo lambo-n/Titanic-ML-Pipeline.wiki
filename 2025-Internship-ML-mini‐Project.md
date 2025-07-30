@@ -42,7 +42,7 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 - combines box plot and kernel density
 - Displays median, quartiles, and data density with wider points representing higher data density
 
-<img width="903" height="600" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
+<img width="903" height="800" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
 
 ### Histogram Plot
 - simple bar graph with count as the Y-axis
@@ -55,11 +55,13 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 
 <img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/7cd98bf0-0404-4442-94a0-77e6cd1f2478" />
 
-
 ### Correlation Heatmap
 - displays strength and direction of relationships between variables
 
+<img width="1595" height="899" alt="image" src="https://github.com/user-attachments/assets/071f6ac1-8b09-411f-aa83-772512c8f8b3" />
+
 # ML Pipeline
+
 
 
 Only 1 target variable and 4 feature vars
