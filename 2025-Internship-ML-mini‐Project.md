@@ -3,7 +3,7 @@ This ML pipeline is designed entirely in python, and has 3 main parts:
 * An **analysis pipeline** that plots the data in various representations
 * A **model pipeline that** trains and evaluates various models using the dataset
 
-This pipeline includes several parameters that can be configured before running.
+This pipeline includes several parameters that can be configured before running:
 ```
 def main():
     # DATA PARAMETERS
@@ -36,14 +36,7 @@ The python data pipeline is used to clean data by:
 
 # Analysis Pipeline
 
-After cleaning and splittig
-
-# ML Pipeline
-
-
-Only 1 target variable and 4 feature vars
-
-## Exploratory Data Analysis
+After cleaning and splitting the data, the analysis pipeline executes to visualize the data for in-depth exploratory data analysis (EDA). The data is plotted in a variety of representations, with these being the available ones:
 
 ### violin plot
 - combines box plot and kernel density
@@ -58,6 +51,15 @@ Only 1 target variable and 4 feature vars
 
 ### correlation heatmap
 - displays strength and direction of relationships between variables
+
+# ML Pipeline
+
+
+Only 1 target variable and 4 feature vars
+
+## Exploratory Data Analysis
+
+
 
 
 
