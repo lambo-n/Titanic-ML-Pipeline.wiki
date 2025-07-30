@@ -12,7 +12,8 @@ This pipeline includes several parameters that can be configured before running.
     csvList = [f for f in os.listdir(directoryPath) if f.endswith('.csv')]
     #randomCSV = random.choice(csvList)
     randomCSV = "titanic(in).csv"
-    
+`
+`
     # ML PARAMETERS
     dt_max_depth = 2                # Decision tree
     forest_num_estimators = 100     # Random Forest
