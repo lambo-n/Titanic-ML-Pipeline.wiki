@@ -32,7 +32,7 @@ import numpy as np
 import plotly.graph_objects as go
 ```
 
-This pipeline includes several parameters that can be configured before running:
+The main method of the pipeline includes several parameters that can be configured for the data and machine learning sections before execution:
 ```
 def main():
     # DATA PARAMETERS
@@ -61,29 +61,33 @@ The python data pipeline is used to clean data by:
 * Handling null/missing values 
 * Creating a train-test-split with a test size of 0.3
 
+First, the data pipeline separates the target variable (the right-most column for these datasets) from the rest of the features. This target column gets appended to the cleaned dataset before the train-test-split. The data pipeline is configured to drop any column that has more than 50% of its values missing. It will also drop any columns that exceed the low variance threshold of 0.05 (<5% or >95%).
+
 # Analysis Pipeline
 
-After cleaning and splitting the data, we begin the exploratory data analysis (EDA) section of the pipeline. This section focuses on using Plotly to visualize the data in a variety of representations. These graphs get outputted to an html file and stored in a subdirectory named "plots". Being able to visualize this data is important for quickly identifying patterns, correlations, and potential outliers so that the training and evaluating of the machine learning models can be tweaked to improve accuracy. These are the representations I chose:
+After cleaning and splitting the data, we begin the exploratory data analysis (EDA) section of the pipeline. This section focuses on using Plotly to visualize the data in a variety of representations. Each graph is saved as a .html file and stored in a subdirectory named "plots." 
+
+This step was crucial as it is important to be able to quickly identify patterns, correlations, and potential outliers within the data. Using this knowledge, we can tweak the machine learning models prior to training and evaluation to achieve a more accurate and robust prediction. These are the representations I chose to plot:
 
 ### Violin Plots
-- combines box plot and kernel density
+- Combines box plot and kernel density
 - Displays median, quartiles, and data density with wider points representing higher data density
 
 <img width="903" height="800" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
 
 ### Histogram Plots
-- simple bar graph with count as the Y-axis
+- Simple bar graph with count as the Y-axis
 
 <img width="927" height="887" alt="image" src="https://github.com/user-attachments/assets/3a7f2dfb-7c19-4563-a943-14b0f024d3b2" />
 
 ### Scatter Pairs Matrix
-- displays relationships between multiple variables
-- used for finding patterns, correlations, and potential outliers across all combinations
+- Displays relationships between all combinations of 2 feature variables
+- Used for finding patterns, correlations, and potential outliers across all combinations
 
 <img width="841" height="807" alt="image" src="https://github.com/user-attachments/assets/d298fa85-b8df-4723-83f3-c3f82e2e3080" />
 
 ### Correlation Heatmap
-- displays strength and direction of relationships between variables
+- Displays strength and direction of relationships between variables
 
 <img width="1643" height="650" alt="image" src="https://github.com/user-attachments/assets/42652764-89fe-4cb8-a7ab-e37d9ad0ed37" />
 
@@ -121,7 +125,8 @@ class ML_Pipeline:
 
 ```
 
-The pipeline then iterates through the list of models, first training and then evaluating before appending the results to a DataFrame. The only exception occurs if the pipeline includes models/methods for PCA and t-SNE clustering. The pipeline will check beforehand and handle these edge cases separately from the rest of the model list. The inherent reason for this is that these two methods output a 2-dimensional representation rather than a 1-dimensional accuracy value.
+The pipeline then iterates through the list of models, first training and then evaluating before appending the results to a DataFrame. The only exception occurs if the pipeline includes models/methods for PCA and t-SNE clustering. The pipeline will check beforehand and handle these edge cases separately from the rest of the model list. The inherent reason for this is that these two methods output a 2-dimensional representation rather than a 1-dimensional prediction classification.
+
 ```
  def run(self):
         # check for PCA and t-SNE as these output plots rather than accuracy/AUC values
@@ -146,7 +151,7 @@ The pipeline then iterates through the list of models, first training and then e
 Given the iris, titanic, and heart test datasets I was provided, these are the models I chose to utilize:
 
 ### Classification decision tree
-The three datasets included only have binary classification targets, hence why we use a classification decision tree rather than regression. This is also considered a weak learner
+The three datasets included only have binary classification targets, hence why we use a classification decision tree rather than regression. This is also considered a "weak learner."
 
 The main components are:
 * Root node: starting point representing the entire dataset
@@ -156,7 +161,7 @@ The main components are:
 
 Given a max depth size, the decision tree recursively partitions the data. The tree uses the feature variables to identify optimal split points and create homogeneous subsets until the max depth is reached, or all records are classified.
 
-For the smaller datasets like iris, using a max depth of 2 helped prevent overfitting. For the higher-volume datasets like titanic, using a max depth of 3 appeared to be more reasonable.
+For the smaller datasets like iris, using a max depth of 2 helped prevent overfitting. For the higher-volume datasets like titanic, using a max depth of 3 appeared to be better at avoiding underfilling.
 
 ### Random Forests
 
@@ -172,7 +177,6 @@ Some benefits are:
 * Non-parametric, meaning it doesn't assume any underlying data distribution
 * No training phase, making it suitable for datasets that change frequently
 
-
 ### Principal Component Analysis 2d Projection (PCA)
 - identifies uncorrelated vars called principal components
 - PC1 has the most variance followed by PC2
@@ -186,11 +190,25 @@ Some benefits are:
 - uses iterative optimization like gradient descent to adjust data points with each pass
 - can be used for clustering, but distances in low-dimensional space are not always directly comparable to the distances in high-dimensional space
 
-### NN
+### Neural Network (NN)
 
-### Boosting Algorithms
+Uses artificial neurons that act as interconnected nodes across multiple layers. Each NN has an input layer, one or multiple hidden layers, and an output layer. The edges that connect each node have associated weights that determine the strength and influence of the connection. 
 
-### SVM
+Each neuron applies an activation function to its inputs before outputting to the next node. Training involves forward propagation (input data travels through each layer of the network) and back propagation (NN output gets compared to the desired output to adjust the weights). These two processes repeat many times to train the NN on the dataset.
+
+This pipeline uses a Multilayer Perceptron Classifier given that the datasets have a classification target. A max iteration value of 200 also seemed to work well with the training method.
+
+### Gradient Boosting Classifier (GBC)
+
+Another ensemble learning algorithm, this process starts with an initial prediction and builds multiple trees to predict "pseudo-residuals." These residuals represent the difference between the observed values and the current predicted probabilities, and they also indicate where the model's predictions were incorrect/inaccurate. 
+
+GBC iteratively builds decision trees and predicts pseudo-residuals, where the current tree uses these residuals to learn from the errors of the last iteration. The final prediction is made by combining the prediction from all the trees in the ensemble. The number of maximum number of iterations is determined by the n_estimators parameter, and I found success with using a value of 100. 
+
+### Support Vector Machine (SVM)
+
+Given that each column in a dataset represents a dimension, SVM aims to find a hyperplane in n-dimensional space that best separates data points. The margin is the distance between the hyperplane and the closest data points, with the goal being to maximize this margin for better generalization. Support vectors are data points closest to the hyperplane and influence the position of the hyperplane itself.
+
+SVM handles the classification target by determining which side of the hyperplane the data point falls on. This algorithm works best with datasets that have a large number of features like the titanic dataset.
 
 # Results
 
