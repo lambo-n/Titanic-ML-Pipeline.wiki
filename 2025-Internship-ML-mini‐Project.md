@@ -1,7 +1,7 @@
 This ML pipeline is designed entirely in python, and has 3 main parts:
 * A **data pipeline** for cleaning and preprocessing data
 * An **analysis pipeline** that plots the data in various representations
-* A **machine learning pipeline** that trains and evaluates various models using the dataset
+* A **machine learning pipeline** that trains and evaluates various models/algorithms/methods using the dataset
 
 This pipeline includes several parameters that can be configured before running:
 ```
