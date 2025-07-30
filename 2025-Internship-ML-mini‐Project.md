@@ -94,6 +94,26 @@ class ML_Pipeline:
 
 ```
 
+The pipeline then iterates through the list of models, first training and then evaluating before appending the results to a DataFrame. The only exception occurs if the pipeline includes models/methods for PCA and t-SNE clustering. The pipeline will check beforehand and handle these edge cases separately from the rest of the model list. The inherent reason for this is that these two methods output a 2-dimensional representation rather than a 1-dimensional accuracy value.
+```
+ def run(self):
+        # check for PCA and t-SNE as these output plots rather than accuracy/AUC values
+        pca_model = ("PCA Projection", None)
+        if pca_model in self.models:
+            print(f"\nPCA found")
+            self.models.remove(pca_model)
+            self.run_pca_projection()
+            
+        tsne_model = ("t-SNE Clustering", None)
+        if tsne_model in self.models:
+            print("t-SNE found")
+            self.models.remove(tsne_model)
+            self.run_tsne_projection()
+            
+        # train/eval rest of the models
+        self.train_and_evaluate()
+        self.display_results_table()
+```
 ## Models
 
 ### Decision trees
@@ -123,7 +143,7 @@ class ML_Pipeline:
 
 # Results
 
-The accuracy and AUC of these models are compiled into a single dataframe that is visualized with Plotly. This file gets outputted to the "outputs" subdirectory. This output folder also contains the results from applying the PCA and t-SNE clustering methods.
+The accuracy and AUC of these models are compiled into a single dataframe that is visualized with Plotly. This file gets outputted to the "outputs" subdirectory. This output folder also contains the graphical representations from applying the PCA and t-SNE clustering methods.
 
 <img width="1311" height="293" alt="image" src="https://github.com/user-attachments/assets/0fd4ae47-2c9c-4e8a-9778-ffb6eb507ab7" />
 <img width="1387" height="700" alt="image" src="https://github.com/user-attachments/assets/e3840383-bcea-4bdc-973e-32759b1f400a" />
