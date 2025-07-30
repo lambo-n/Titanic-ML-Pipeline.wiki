@@ -4,7 +4,8 @@ This ML pipeline is designed entirely in python, and has 3 main parts:
 * A **model pipeline that** trains and evaluates various models using the dataset
 
 This pipeline includes several parameters that can be configured before running.
-`def main():
+`
+def main():
     # DATA PARAMETERS
     test_size = 0.3
     random_state = 42
@@ -20,7 +21,8 @@ This pipeline includes several parameters that can be configured before running.
     kn_hidden_layer_sizes = (10,)   # KNeighbors
     nn_max_iter = 200               # MLP (NN)
     boosting_num_estimators = 100   # Random Forest
-    svm_probability = True          # SVM`
+    svm_probability = True          # SVM
+`
 
 The datasets used to test this pipeline were sideloaded manually without any external database integration. The datasets were configured such that the singular target variables was places as the right-most column. All querying was done through panda DataFrames.
 
