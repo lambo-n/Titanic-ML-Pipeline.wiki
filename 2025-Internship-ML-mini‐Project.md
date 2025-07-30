@@ -3,6 +3,35 @@ This ML pipeline is designed entirely in python, and has 3 main parts:
 * An **analysis pipeline** that plots the data in various representations
 * A **machine learning pipeline** that trains and evaluates various models/algorithms/methods using the dataset
 
+The datasets used to test this pipeline were sideloaded manually without any external database integration. The datasets were configured such that the singular target variables was places as the right-most column. All querying was done through panda DataFrames. This is the list of libraries and packages this pipeline utilizes:
+```
+from data_pipeline import DataPipeline
+from analyze_pipeline import AnalyzePipeline
+from ml_pipeline import ML_Pipeline
+
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.neural_network import MLPClassifier
+from sklearn.svm import SVC
+
+import os 
+import random
+
+import pandas as pd
+
+from sklearn.decomposition import PCA
+from sklearn.manifold import TSNE
+from sklearn.metrics import accuracy_score, roc_auc_score
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import label_binarize
+
+import numpy as np
+
+import plotly.graph_objects as go
+```
+
 This pipeline includes several parameters that can be configured before running:
 ```
 def main():
@@ -23,8 +52,6 @@ def main():
     boosting_num_estimators = 100   # Random Forest
     svm_probability = True          # SVM
 ```
-
-The datasets used to test this pipeline were sideloaded manually without any external database integration. The datasets were configured such that the singular target variables was places as the right-most column. All querying was done through panda DataFrames.
 
 # Data Pipeline
 
