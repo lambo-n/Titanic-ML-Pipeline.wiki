@@ -3,7 +3,26 @@ This ML pipeline is designed entirely in python, and has 3 main parts:
 * An **analysis pipeline** that plots the data in various representations
 * A **model pipeline that** trains and evaluates various models using the dataset
 
-The datasets used to test this pipeline were sideloaded manually without any SQL integration. All querying was done through panda DataFrames
+This pipeline includes several parameters that can be configured before running.
+`def main():
+    # DATA PARAMETERS
+    test_size = 0.3
+    random_state = 42
+    directoryPath = "C:/VSCode/Titanic-ML-Pipeline/datasets/"
+    csvList = [f for f in os.listdir(directoryPath) if f.endswith('.csv')]
+    #randomCSV = random.choice(csvList)
+    randomCSV = "titanic(in).csv"
+    
+    # ML PARAMETERS
+    dt_max_depth = 2                # Decision tree
+    forest_num_estimators = 100     # Random Forest
+    num_neighbors = 5               # Random forest
+    kn_hidden_layer_sizes = (10,)   # KNeighbors
+    nn_max_iter = 200               # MLP (NN)
+    boosting_num_estimators = 100   # Random Forest
+    svm_probability = True          # SVM`
+
+The datasets used to test this pipeline were sideloaded manually without any external database integration. The datasets were configured such that the singular target variables was places as the right-most column. All querying was done through panda DataFrames.
 
 # Data Pipeline
 
