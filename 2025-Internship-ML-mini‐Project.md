@@ -77,6 +77,22 @@ The final section of the pipeline the training and evaluating of various machine
     ml_pipeline.add_model("t-SNE Clustering", None)
     ml_pipeline.run()
 ```
+```
+class ML_Pipeline:
+    def __init__(self, X_train, X_test, y_train, y_test, cleanedDF, targetY):
+        self.X_train = X_train
+        self.X_test = X_test
+        self.y_train = y_train
+        self.y_test = y_test
+        self.cleanedDF = cleanedDF
+        self.targetY = targetY
+        
+        self.models = []
+
+    def add_model(self, name, model):
+        self.models.append((name, model))
+
+```
 
 ## Models
 
