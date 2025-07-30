@@ -42,14 +42,19 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 - combines box plot and kernel density
 - Displays median, quartiles, and data density with wider points representing higher data density
 
-<img width="903" height="700" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
+<img width="903" height="600" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
 
 ### Histogram Plot
 - simple bar graph with count as the Y-axis
 
+<img width="927" height="887" alt="image" src="https://github.com/user-attachments/assets/3a7f2dfb-7c19-4563-a943-14b0f024d3b2" />
+
 ### Scatter Pairs Matrix
 - displays relationships between multiple variables
 - used for finding patterns, correlations, and potential outliers across all combinations
+
+<img width="800" height="800" alt="image" src="https://github.com/user-attachments/assets/7cd98bf0-0404-4442-94a0-77e6cd1f2478" />
+
 
 ### Correlation Heatmap
 - displays strength and direction of relationships between variables
