@@ -116,11 +116,35 @@ The pipeline then iterates through the list of models, first training and then e
 ```
 ## Models
 
-### Decision trees
-- very low data volume causing 100% accuracy
+Given the iris, titanic, and heart test datasets I was provided, these are the models I chose to utilize:
+
+### Classification decision tree
+The three datasets included only have binary classification targets, hence why we use a classification decision tree rather than regression. This is also considered a weak learner
+
+The main components are:
+* Root node: starting point representing the entire dataset
+* Internal nodes: represent features or attributes along with a condition ("Is age > 30?")
+* Branches: represent the possible outcomes to the posited question of each internal node
+* Leaf/Terminal nodes: Final output or prediction, represented by a class label which in this case is either 0 (false) or 1 (true)
+
+Given a max depth size, the decision tree recursively partitions the data. The tree uses the feature variables to identify optimal split points and create homogeneous subsets until the max depth is reached, or all records are classified.
+
+For the smaller datasets like iris, using a max depth of 2 helped prevent overfitting. For the higher-volume datasets like titanic, using a max depth of 3 appeared to be more reasonable.
+
 ### Random Forests
 
-### KNN
+Given that decision trees by themselves are often considered "weak learners," the Random Forests modeling method attempts to make a more accurate prediction by combining the results of multiple individual decision trees.
+
+The subsets used for training each individual decision tree is chosen by **bootstrapping**, which involves random sampling **with replacement**. The motivation for this is that decision trees by themselves are often prone to overfitting (like the case with the iris dataset), so by averaging across multiple diverse trees the model becomes more generalized. 
+
+### k-Nearest Neighbors (KNN)
+
+This algorithm stores the labeled training data rather than having a traditional training phase. Classifying a new data point involves calculating the distance between the new point and all points in the dataset, then identifying the 'k' nearest neighbors based on that distance. The algorithm then assigns that data point to a class that is most frequent among its k nearest neighbors.
+
+Some benefits are:
+* Non-parametric, meaning it doesn't assume any underlying data distribution
+* No training phase, making it suitable for datasets that change frequently
+
 
 ### Principal Component Analysis 2d Projection (PCA)
 - identifies uncorrelated vars called principal components
@@ -148,3 +172,9 @@ The accuracy and AUC of these models are compiled into a single dataframe that i
 <img width="1311" height="293" alt="image" src="https://github.com/user-attachments/assets/0fd4ae47-2c9c-4e8a-9778-ffb6eb507ab7" />
 <img width="1387" height="700" alt="image" src="https://github.com/user-attachments/assets/e3840383-bcea-4bdc-973e-32759b1f400a" />
 <img width="1391" height="700" alt="image" src="https://github.com/user-attachments/assets/4778673f-4829-4aea-b934-4b16a24e9fb2" />
+
+# Problems/Debugging
+
+### Decision trees
+- very low data volume causing 100% accuracy
+
