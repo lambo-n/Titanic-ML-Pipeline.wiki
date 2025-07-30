@@ -36,20 +36,22 @@ The python data pipeline is used to clean data by:
 
 # Analysis Pipeline
 
-After cleaning and splitting the data, the analysis pipeline executes to visualize the data for in-depth exploratory data analysis (EDA). The data is plotted in a variety of representations, with these being the available ones:
+After cleaning and splitting the data, we begin the exploratory data analysis (EDA) section of the pipeline. This section focuses on using Plotly to visualize the data in a variety of representations. These graphs get outputted to an html file and stored in a subdirectory named "plots". These are the representations I chose:
 
-### violin plot
+### Violin Plot
 - combines box plot and kernel density
 - Displays median, quartiles, and data density with wider points representing higher data density
 
-### histogram plot
-- simple bar graph
+<img width="903" height="881" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
 
-### scatter pairs matrix
+### Histogram Plot
+- simple bar graph with count as the Y-axis
+
+### Scatter Pairs Matrix
 - displays relationships between multiple variables
 - used for finding patterns, correlations, and potential outliers across all combinations
 
-### correlation heatmap
+### Correlation Heatmap
 - displays strength and direction of relationships between variables
 
 # ML Pipeline
