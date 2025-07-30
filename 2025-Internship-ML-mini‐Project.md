@@ -5,6 +5,7 @@ This ML pipeline is designed entirely in python, and has 3 main parts:
 
 This pipeline includes several parameters that can be configured before running.
 ```
+def main():
     # DATA PARAMETERS
     test_size = 0.3
     random_state = 42
