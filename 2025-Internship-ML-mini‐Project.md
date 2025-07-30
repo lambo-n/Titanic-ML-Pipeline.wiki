@@ -62,7 +62,21 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 
 # ML Pipeline
 
-The final section of the pipeline the training and evaluating of various machine learning models. 
+The final section of the pipeline the training and evaluating of various machine learning models. Before executing the model testing and evaluation, the different models that we plan on using with a dataset are defined and appended to a list.
+```
+    # test and evaluate with ML models
+    ml_pipeline = ML_Pipeline(X_train, X_test, y_train, y_test, cleanedDF, targetY)
+
+    ml_pipeline.add_model("Decision Tree", DecisionTreeClassifier(max_depth=dt_max_depth))
+    ml_pipeline.add_model("Random Forest", RandomForestClassifier(n_estimators=forest_num_estimators))
+    ml_pipeline.add_model("K-Nearest Neighbors", KNeighborsClassifier(n_neighbors=num_neighbors))
+    ml_pipeline.add_model("Neural Network", MLPClassifier(hidden_layer_sizes=kn_hidden_layer_sizes, max_iter=nn_max_iter))
+    ml_pipeline.add_model("Gradient Boosting", GradientBoostingClassifier(n_estimators=boosting_num_estimators))
+    ml_pipeline.add_model("Support Vector Machine", SVC(probability=svm_probability))  # Needed for AUC
+    ml_pipeline.add_model("PCA Projection", None)
+    ml_pipeline.add_model("t-SNE Clustering", None)
+    ml_pipeline.run()
+```
 
 ## Models
 
