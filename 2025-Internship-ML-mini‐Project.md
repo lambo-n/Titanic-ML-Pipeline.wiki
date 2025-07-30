@@ -95,6 +95,6 @@ The final section of the pipeline the training and evaluating of various machine
 
 The accuracy and AUC of these models are compiled into a single dataframe that is visualized with Plotly. This file gets outputted to the "outputs" subdirectory. This output folder also contains the results from applying the PCA and t-SNE clustering methods.
 
-<img width="1305" height="250" alt="image" src="https://github.com/user-attachments/assets/8d123086-7f63-4f11-afce-5ce5280d7509" />
+<img width="1311" height="293" alt="image" src="https://github.com/user-attachments/assets/1c88de6e-41cd-4ee5-a9e6-1912713a229f" />
 <img width="1387" height="700" alt="image" src="https://github.com/user-attachments/assets/e3840383-bcea-4bdc-973e-32759b1f400a" />
 <img width="1391" height="700" alt="image" src="https://github.com/user-attachments/assets/4778673f-4829-4aea-b934-4b16a24e9fb2" />
