@@ -36,7 +36,7 @@ The python data pipeline is used to clean data by:
 
 # Analysis Pipeline
 
-After cleaning and splitting the data, we begin the exploratory data analysis (EDA) section of the pipeline. This section focuses on using Plotly to visualize the data in a variety of representations. These graphs get outputted to an html file and stored in a subdirectory named "plots". These are the representations I chose:
+After cleaning and splitting the data, we begin the exploratory data analysis (EDA) section of the pipeline. This section focuses on using Plotly to visualize the data in a variety of representations. These graphs get outputted to an html file and stored in a subdirectory named "plots". Being able to visualize this data is important for quickly identifying patterns, correlations, and potential outliers so that the training and evaluating of the machine learning models can be tweaked to improve accuracy. These are the representations I chose:
 
 ### Violin Plots
 - combines box plot and kernel density
@@ -62,15 +62,7 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 
 # ML Pipeline
 
-
-
-Only 1 target variable and 4 feature vars
-
-## Exploratory Data Analysis
-
-
-
-
+The final section of the pipeline the training and evaluating of various machine learning models. 
 
 ## Models
 
@@ -99,4 +91,13 @@ Only 1 target variable and 4 feature vars
 
 ### SVM
 
+# Results
 
+The accuracy and AUC of these models are compiled into a single dataframe that is visualized with Plotly. This file gets outputted to the "outputs" subdirectory. 
+
+<img width="1305" height="289" alt="image" src="https://github.com/user-attachments/assets/8d123086-7f63-4f11-afce-5ce5280d7509" />
+
+This output folder also contains the results from applying the PCA and t-SNE clustering methods.
+
+<img width="1387" height="907" alt="image" src="https://github.com/user-attachments/assets/e3840383-bcea-4bdc-973e-32759b1f400a" />
+<img width="1391" height="891" alt="image" src="https://github.com/user-attachments/assets/4778673f-4829-4aea-b934-4b16a24e9fb2" />
