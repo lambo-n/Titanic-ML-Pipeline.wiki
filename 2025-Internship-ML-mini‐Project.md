@@ -1,9 +1,11 @@
 This ML pipeline is designed entirely in python, and has 3 main parts:
-* A data pipeline for cleaning and preprocessing data
-* An analysis pipeline that plots the data in various representations
-* A model pipeline that trains and evaluates various models using the dataset
+* A **data pipeline** for cleaning and preprocessing data
+* An **analysis pipeline** that plots the data in various representations
+* A **model pipeline that** trains and evaluates various models using the dataset
 
-Datasets in csv files
+The datasets used to test this pipeline were sideloaded manually without any SQL integration. All querying was done through panda DataFrames
+
+# Data Pipeline
 
 Use python data pipeline to clean data:
 * drop unnecessary columns
