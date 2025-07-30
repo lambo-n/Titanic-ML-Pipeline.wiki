@@ -7,10 +7,18 @@ The datasets used to test this pipeline were sideloaded manually without any SQL
 
 # Data Pipeline
 
-Use python data pipeline to clean data:
-* drop unnecessary columns
-* encode categorical variables to numbers
-* handle null/missing values 
+The python data pipeline is used to clean data by:
+* Dropping unnecessary columns
+* Using One-hot encoding to convert categorical feature variables
+* Handling null/missing values 
+* Creating a train-test-split with a test size of 0.3
+
+# Analysis Pipeline
+
+After cleaning and splittig
+
+# ML Pipeline
+
 
 Only 1 target variable and 4 feature vars
 
