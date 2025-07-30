@@ -58,7 +58,7 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 ### Correlation Heatmap
 - displays strength and direction of relationships between variables
 
-<img width="1595" height="600" alt="image" src="https://github.com/user-attachments/assets/071f6ac1-8b09-411f-aa83-772512c8f8b3" />
+<img width="1643" height="889" alt="image" src="https://github.com/user-attachments/assets/42652764-89fe-4cb8-a7ab-e37d9ad0ed37" />
 
 # ML Pipeline
 
