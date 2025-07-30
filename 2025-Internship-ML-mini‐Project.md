@@ -42,7 +42,7 @@ After cleaning and splitting the data, we begin the exploratory data analysis (E
 - combines box plot and kernel density
 - Displays median, quartiles, and data density with wider points representing higher data density
 
-<img width="903" height="881" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
+<img width="903" height="700" alt="image" src="https://github.com/user-attachments/assets/1bf15acd-d58f-4353-ae9b-92051c489d4f" />
 
 ### Histogram Plot
 - simple bar graph with count as the Y-axis
